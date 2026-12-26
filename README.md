@@ -11,4 +11,5 @@ starts it, and prints the address and a setup code. Everything else — the
 account, cowl's domain and its certificate, further machines — is set up in
 the web app.
 
-Running it again updates cowl; its data and secrets stay.
+Running it again updates cowl; its data and secrets stay. It takes the newest
+release; another version is named with `| sudo COWL_VERSION=0.8.0 sh`.
