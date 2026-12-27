@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs cowl on this machine, or updates it where it is installed:
 #
-#   curl -fsSL https://raw.githubusercontent.com/cowlhq/cowl.sh/main/install.sh | sudo sh
+#   curl -fsSL https://cowl.sh/install.sh | sudo sh
 #
 # It takes the newest release, or what COWL_VERSION names.
 #
@@ -79,7 +79,7 @@ done
 if [ ! -f /etc/cowl/agent.json ]; then
 	say "joining this machine"
 	token=$(docker compose exec -T server cowl-server join-token --raw)
-	curl -fsSL http://127.0.0.1:8080/api/install.sh | sh -s -- --token "$token" --server http://127.0.0.1:8080
+	curl -fsSL https://cowl.sh/agent.sh | sh -s -- --server http://127.0.0.1:8080 --token "$token"
 fi
 
 code=$(docker compose exec -T server cowl-server setup-code 2>/dev/null || true)
